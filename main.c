@@ -26,18 +26,18 @@ void Show(char s) { Flong(Mat.lb,la); Mat.C = 0; if (s == '+') FAdd(Mat.R, Mat.A
   else if (s == '*') FMul(Mat.R, Mat.A); else if (s == '/') FDiv(Mat.R, Mat.E, Mat.A); else if (s == '?') Ftst(Mat.A);
   else if (s == '0') FGBR(Mat.R, la, Mat.A); else if (s == '1') Fgbr(Mat.R); else Ftst(Mat.A, 127);
   if (s == '?' || s == 'c') printf(" %c ", Mat.TF ? 'Z':Mat.TN ? '-':'+'); else printf("%c%c ", Mat.C ? 'C':' ', Mat.F ? Mat.N ? 'I':'Z':Mat.N ? '-':'+');
-  if (s == '0' || s == '1') { if (s == '0') Num(la, Mat.A); else { Num(Mat.lb, Mat.b); } } else { Num(la, Mat.A);
+  if (s == '0' || s == '1') { printf("GBR "); if (s == '0') Num(la, Mat.A); else { Num(Mat.lb, Mat.b); } } else { Num(la, Mat.A);
     if (s == '?' || s == 'c') printf("%c ", Mat.TF ? '=':Mat.TN ? '<':'>'); else { if (s == 'c') printf("? "); else printf("%c ", s); } Num(Mat.lb, Mat.b); }
   if (s < '?') { printf("= "); Num(Mat.l, Mat.R); }
   if (s == '/') { printf("  %c ", Mat.Fe ? (Mat.Ne ? 'I':'Z') : (Mat.Ne ? '-':'+')); Num(Mat.le, Mat.E); } printf("\n"); }
 void Test(void) { Faddr((As)Mat.B); Flong(lb,la); anu t,i = 2;
   printf("%c%c A B\n",Mat.Nim ? 'N':' ', Mat.V ? 'V':' '); Show('+'); Show('-'); Show('*'); /*Show('/');*/ Show('?');
   printf("   A ? Const\n"); Show('c'); while(i--) { t = *Mat.b; *Mat.b = ++t; Show('?'); }
-  printf("   A,B ? Array\n %c ", FLt(Mat.A, 3,0,10,0,1,3) ? '+':'-'); Num(la, Mat.A);
-  printf("FLt(A, 3,0,10,0,1,3)\n %c ", FGe(Mat.B, -10,-1,-1,-1,0,3) ? '+':'-'); Num(lb, Mat.B);
-  printf("FGe(B, -10,-1,-1,-1,0,3)\n %c ", FEq(Mat.A, 2,0,-2,-1,5,1,0,4) ? '+':'-'); Num(la, Mat.A);
-  printf("FEq(A, 2,0,-2,-1,5,1,0,4)\n %c ", FNe(Mat.B, 2,0,-2,-1,5,1,0,4) ? '+':'-'); Num(lb, Mat.B);
-  printf("FNe(B, 2,0,-2,-1,5,1,0,4)\n   GBR angle (A,Mat.b)\n"); Show('0'); Show('1'); }
+  printf("   A,B ? Array\n %c FLt ", FLt(Mat.A, 3,0,10,0,1,3) ? '+':'-'); Num(la, Mat.A);
+  printf("3,0,10,0,1,3\n %c FGe ", FGe(Mat.B, -10,-1,-1,-1,0,3) ? '+':'-'); Num(lb, Mat.B);
+  printf("-10,-1,-1,-1,0,3\n %c FEq ", FEq(Mat.A, 2,0,-2,-1,5,1,0,4) ? '+':'-'); Num(la, Mat.A);
+  printf("2,0,-2,-1,5,1,0,4\n %c FNe ", FNe(Mat.B, 2,0,-2,-1,5,1,0,4) ? '+':'-'); Num(lb, Mat.B);
+  printf("2,0,-2,-1,5,1,0,4\n   Angle (A,Mat.b)\n"); Show('0'); Show('1'); }
 
 int main(void) { anu a[m],b[m],e[m],r[m+m]; Faddr((As)b, (As)a, (As)r, (As)e); Fini(NoSign,MatV); la = Fvbe(Mat.A, -1,-11);
   lb = Fvle(Mat.B, -5,-1); Test(); Fset(Sign,MatV); la = Fmov(la, Mat.A); lb = Fmov(lb, Mat.B); Test(); return 0; }
