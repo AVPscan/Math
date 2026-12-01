@@ -27,16 +27,17 @@ anu FMOV(an a, anu l, an b) { Mat.i = l; Mat.a = a; Mat.e = b; Mat.be = Mat.e;
     Mat.x = *(Mat.ae = Mat.a + Mat.i); }
   Mat.z = (Mat.Nim && (Mat.x & 128)) ? 255:0; while(Mat.i && !*--Mat.ae) Mat.i--;
   Mat.u = (Mat.i | Mat.x) ? (Mat.Nim && !Mat.i && Mat.x == 128) ? 2:0:1; return Mat.q; }
-anu FOLD(anu f, an a, anu l, an b) { Mat.y = FMOV(a, l, b); Mat.q = ((Mat.x = Mat.y)) ? 2:1;
-  while((Mat.x >>= 1)) { Mat.q <<= 1; } Mat.a = a; Mat.ae = Mat.a + Mat.y; Mat.x = --Mat.q - Mat.y;
-  Mat.y = Mat.z; if (Mat.u) { Mat.y = *Mat.ae; *Mat.ae = 0; } while(Mat.x--) *++Mat.ae = Mat.z;
-  *Mat.ae = Mat.u ? Mat.y:*Mat.ae; if (f) { Fswap(Mat.q, Mat.a); } return Mat.q; }
+anu FOLD(anu f, an a, anu l, an b) { Mat.y = FMOV(a, l, b);
+  Mat.q = Mat.y&0xF0? Mat.y&0xC0? Mat.y&0x80? 255:127: Mat.y&0x20? 63:31: Mat.y&0x0C? Mat.y&0x08? 15:7: Mat.y&0x02? 3:Mat.y;
+  Mat.a = a; Mat.ae = Mat.a + Mat.y; Mat.x = Mat.q - Mat.y; Mat.y = Mat.z; if (Mat.u) { Mat.y = *Mat.ae; *Mat.ae = 0; }
+  while(Mat.x--) { *++Mat.ae = Mat.z; } *Mat.ae = Mat.u ? Mat.y:*Mat.ae; if (f) { Fswap(Mat.q, Mat.a); } return Mat.q; }
 anu FVAR(anu f, an a, anu l, an c) { if (l--) { if (f) { FSWAP(a, l, c); return Fmov(l, a); }
     else return FMOV(a, l, c); } return Fvle(a, 0); }
 
-anu FTri(anu s, anu x) { Mat.y = (x&128) ? 127-(x&127):(x&127); return (s) ? ~Mat.y+1:Mat.y; }
+anu FTri(anu s, anu x) { Mat.y = x&128? ~x+1:x; Mat.y -= (Mat.y>64); return ((s)? ~Mat.y+1:Mat.y)^128; }
 void FTRI(an r, anu l, an b) { Mat.y = FTri(Mat.Nim?*(b+l)&128:0, *b); Mat.N = (Mat.y&128) ?255:0;
-  Mat.F = !Mat.y; *r = Mat.y; Mat.l = 0; if ((Mat.i = l) && !Mat.V) { Mat.l = Mat.i; do *++r = Mat.N; while(--Mat.i); } }
+  Mat.F = !Mat.y; *r = Mat.y; Mat.l = 0; if (Mat.V || !(Mat.i = l)) return;
+  Mat.l = Mat.i; do *++r = Mat.N; while(--Mat.i); }
 
 void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b; Mat.TF = 0;
   Mat.u = ((*(Mat.ae = Mat.a + Mat.i) & 128) && Mat.Nim) ? 255:0; Mat.j = Mat.lb;
