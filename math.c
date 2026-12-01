@@ -129,16 +129,7 @@ void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b;
   Mat.F = (Mat.C = (!Mat.Nim && Mat.q == 2)) ? 1:Mat.q; Mat.N = 0; Mat.N -= (Mat.F == 2);
   Mat.l = Mat.V ? 0:Mat.l; Mat.i = Mat.l; while(Mat.i--) *Mat.r++ = 0; *Mat.r = Mat.N & 128; }
 
-void FDIV(an r, an e, an a, anu l, an b) { Mat.r = r; Mat.e = e; FTST(a, l, b); Mat.le = Mat.lb;
-  if (Mat.k) { return; }
-  if (Mat.TF) { Mat.F = 0; Mat.N = 0; Mat.Fe = 1; Mat.Ne = 0; *Mat.r = 1; *Mat.e = 0;
-    if (Mat.V) { Mat.l = 0; Mat.le = 0; return; } Mat.j = Mat.le; while(Mat.j--) { *++Mat.e = 0; }
-    Mat.i = Mat.l; while(Mat.i--) { *++Mat.r = 0; } return; }
-  if (Mat.TN) { if (Mat.u || Mat.z) {
-      return; }
-    Mat.F = 1; Mat.N = 0; *Mat.r = Mat.N; Mat.le = FMOV(Mat.e, Mat.l, a);
-    Mat.Fe = Mat.u; Mat.Ne = Mat.z; if (Mat.V) { Mat.l = 0; return; }
-    Mat.i = Mat.l; while(Mat.i--) { *++Mat.r = 0; } return; } }
+void FDIV(an r, an e, an a, anu l, an b) { Mat.r = r; Mat.e = e; FTST(a, l, b); Mat.le = Mat.lb; }
 
   void FCADD(an r, an a, anu l, an c) { if (l--) return FADD(r, a, l, c); return FADD(r, a, Mat.lb, Mat.b); }
   void FCSUB(an r, an a, anu l, an c) { if (l--) return FSUB(r, a, l, c); return FSUB(r, a, Mat.lb, Mat.b); }
@@ -174,7 +165,8 @@ void FDIV(an r, an e, an a, anu l, an b) { Mat.r = r; Mat.e = e; FTST(a, l, b); 
       do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
         Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
 
-void FTRI(an r, anu l, an b) { Mat.y = *b; Mat.y = Mat.y&128? 127-(Mat.y&127):Mat.y;
-  Mat.y = (Mat.Nim&&(*(b+l)&128))? ~Mat.y+1:Mat.y; Mat.N = (Mat.y&128) ?255:0; Mat.F = !Mat.y;
-  *r = Mat.y; Mat.l = 0; if (Mat.V || !(Mat.i = l)) { return; } Mat.l = Mat.i; do *++r = Mat.N; while(--Mat.i); }
-void FCTRI(an r, anu l, an c) { if (l--) return FTRI(r, l, c); return FTRI(r, Mat.lb, Mat.b); }
+void FGBR(an r, anu l, an b) { Mat.lb = l; Mat.r = r; Mat.y = *(Mat.b = b); Mat.x = (Mat.Nim&&(*(Mat.b+Mat.lb)&128))? 1:0;
+  Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y; *Mat.r++ = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.x = (Mat.z = Mat.y + 170)<Mat.y? !Mat.x:Mat.x;
+  Mat.y = Mat.z&128? 127-(Mat.z&127):Mat.z; *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x;
+  Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y; *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; Mat.F = 0; Mat.N = 0; }
+void FCGBR(an r, anu l, an c) { if (l--) return FGBR(r, l, c); return FGBR(r, Mat.lb, Mat.b); }
