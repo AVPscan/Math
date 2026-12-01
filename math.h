@@ -54,44 +54,12 @@ anu FVAR(anu f, an a, anu l, an c);             // Копирование из �
 #define Fvle(r, ...) FVar(0, r, __VA_ARGS__)            // r = Num{LittleEndian}         | r = 0
 #define Fvbe(r, ...) FVar(1, r, __VA_ARGS__)            // r = Num{BigEndian}            | r = 0
 
-anu FTri(anu s, anu x);                                 // 127tri(s:x)   [1..255] интерполяция x [0..255], s [0/X] знак x
-void FTRI(an r, anu l, an b);                           // r = 127tri(b)  период 2pi = 512, шаг 360/512 = 0,703125
-
-void FTST(an a, anu l, an b);                           // a[Mat.l] ? b[l]  Mat.TF? =:Mat.TN? <:>
-#define FGE(x, l, y) (FTST(x, l, y),!Mat.TN)            // x >= y
-#define FLE(x, l, y) (FTST(x, l, y),(Mat.TN | Mat.TF))  // x <= y
-#define FGT(x, l, y) (FTST(x, l, y),!(Mat.TN | Mat.TF)) // x > y
-#define FLT(x, l, y) (FTST(x, l, y),Mat.TN)             // x < y
-#define FEQ(x, l, y) (FTST(x, l, y),Mat.TF)             // x = y
-#define FNE(x, l, y) (FTST(x, l, y),!Mat.TF)            // x != y
-
-void FADD(an r, an a, anu l, an b);                     // r = a + b        | r += Mat.b -> Fadd(r);
-void FSUB(an r, an a, anu l, an b);                     // r = a - b        | r -= 256 -> Fsub(r, 0,1);
-void FMUL(an r, an a, anu l, an b);                     // r = a * b        | r *= Mat.b -> Fmul(r);
-void FDIV(an r, an e, an a, anu l, an b);               // r = a / b  Евклид {+}  e = a mod b
-void FSQR(an r, an e, anu l, an b);                     // r = SQRT(b),+e  if b<0 then 𝄵 z = ir - e
-#define Fsqr(e, l, b) FSQR(b, e, l, b)                  // b = SQRT(b),+e   Im z = r = SQRT(|b|), Re z = -e
-
-void FCTRI(an r, anu l, an c);                          // r = 127tri((an)c[l]{Num})     | !l r = 127tri(Mat.b)
-#define Ftri(r, ...) FCTRI(r, Anu(__VA_ARGS__))                 // r = 127tri(Num)       | r = 127tri(Mat.b)
-
-void FCTST(an a, anu l, an c);                  // a?(an)c[l]{Num} Mat.TF? =:Mat.TN? <:> | !l a ? Mat.b
-#define Ftst(x, ...) FCTST(x, Anu(__VA_ARGS__)) // x ? Num         Mat.TF? =:Mat.TN? <:> | !l x ? Mat.b
-#define Fge(x, ...) (Ftst(x, __VA_ARGS__),!Mat.TN)              // x >= Num              | x >= Mat.b
-#define Fle(x, ...) (Ftst(x, __VA_ARGS__),(Mat.TN | Mat.TF))    // x <= Num              | x <= Mat.b
-#define Fgt(x, ...) (Ftst(x, __VA_ARGS__),!(Mat.TN | Mat.TF))   // x > Num               | x > Mat.b
-#define Flt(x, ...) (Ftst(x, __VA_ARGS__),Mat.TN)               // x < Num               | x < Mat.b
-#define Feq(x, ...) (Ftst(x, __VA_ARGS__),Mat.TF)               // x = Num               | x = Mat.b
-#define Fne(x, ...) (Ftst(x, __VA_ARGS__),!Mat.TF)              // x != Num              | x != Mat.b
-
-anu FCGE(an a, anu l, an c);                    // a ? (an)c[l]{[Num1,Num2]^k...}{[NumN} | !l a >= Mat.b
-anu FCLT(an a, anu l, an c);                    // a ? (an)c[l]{)Num1,Num2(^k...}{)NumN} | !l a < Mat.b
-void FCEQ(an a, anu l, an c);                   // a = (an)c[l]{Num1...{,NumN}}          | !l a = Mat.b
-#define FGe(x, ...) FCGE(x, Anu(__VA_ARGS__))           // x ? {[Num1;Num2]^k...}{[NumN} | x >= Mat.b
-#define FLt(x, ...) FCLT(x, Anu(__VA_ARGS__))           // x ? {)Num1,Num2(^k...}{)NumN} | x < Mat.b
-#define FEq(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),Mat.TF)          // x = {Num1...{,NumN}}  | x = Mat.b
-#define FNe(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),!Mat.TF)         // x != {Num1...{,NumN}} | x != Mat.b
-
+void FADD(an r, an a, anu l, an b);                             // r = a + b             | r += Mat.b -> Fadd(r);
+void FSUB(an r, an a, anu l, an b);                             // r = a - b             | r -= 256 -> Fsub(r, 0,1);
+void FMUL(an r, an a, anu l, an b);                             // r = a * b             | r *= Mat.b -> Fmul(r);
+void FDIV(an r, an e, an a, anu l, an b);                       // r = a / b   Евклид {+}  e = a mod b
+void FSQR(an r, an e, anu l, an b);                             // r = SQRT(b),+e {+}  if b<0 then 𝄵 {-} z = ir - e
+#define Fsqr(e, l, b) FSQR(b, e, l, b)                          // b = SQRT(b),+e        Im z = r = SQRT(|b|), Re z = -e
 void FCADD(an r, an a, anu l, an c);                            // r = a + (an)c[l]{Num} | !l r = a + Mat.b
 void FCSUB(an r, an a, anu l, an c);                            // r = a - (an)c[l]{Num} | !l r = a - Mat.b
 void FCMUL(an r, an a, anu l, an c);                            // r = a * (an)c[l]{Num} | !l r = a * Mat.b
@@ -104,4 +72,31 @@ void FCDIV(an r, an e, an a, anu l, an c);                      // r = a / (an)c
 #define Fsub(r, ...) FCSUB(r, r, Anu(__VA_ARGS__))              // r -= Num              | r -= Mat.b
 #define Fmul(r, ...) FCMUL(r, r, Anu(__VA_ARGS__))              // r *= Num              | r *= Mat.b
 #define Fdiv(r, e, ...) FCDIV(r, e, r, Anu(__VA_ARGS__))        // r /= Num, e =...      | r /= Mat.b, e =...
+
+void FTST(an a, anu l, an b);                           // a[Mat.l] ? b[l]           Mat.TF? =:Mat.TN? <:>
+void FCTST(an a, anu l, an c);                          // a[Mat.l] ? c[l]{Num}      Mat.TF? =:Mat.TN? <:>
+#define Ftst(x, ...) FCTST(x, Anu(__VA_ARGS__))         // x ? Num                   Mat.TF? =:Mat.TN? <:>
+#define FGE(x, l, y) (FTST(x, l, y),!Mat.TN)                    // x >= y
+#define FLE(x, l, y) (FTST(x, l, y),(Mat.TN | Mat.TF))          // x <= y
+#define FGT(x, l, y) (FTST(x, l, y),!(Mat.TN | Mat.TF))         // x > y
+#define FLT(x, l, y) (FTST(x, l, y),Mat.TN)                     // x < y
+#define FEQ(x, l, y) (FTST(x, l, y),Mat.TF)                     // x = y
+#define FNE(x, l, y) (FTST(x, l, y),!Mat.TF)                    // x != y
+#define Fge(x, ...) (Ftst(x, __VA_ARGS__),!Mat.TN)              // x >= Num              | x >= Mat.b
+#define Fle(x, ...) (Ftst(x, __VA_ARGS__),(Mat.TN | Mat.TF))    // x <= Num              | x <= Mat.b
+#define Fgt(x, ...) (Ftst(x, __VA_ARGS__),!(Mat.TN | Mat.TF))   // x > Num               | x > Mat.b
+#define Flt(x, ...) (Ftst(x, __VA_ARGS__),Mat.TN)               // x < Num               | x < Mat.b
+#define Feq(x, ...) (Ftst(x, __VA_ARGS__),Mat.TF)               // x = Num               | x = Mat.b
+#define Fne(x, ...) (Ftst(x, __VA_ARGS__),!Mat.TF)              // x != Num              | x != Mat.b
+anu FCGE(an a, anu l, an c);                            // a ? (an)c[l]{[Num1,Num2]^k...}{[NumN}
+anu FCLT(an a, anu l, an c);                            // a ? (an)c[l]{)Num1,Num2(^k...}{)NumN}
+void FCEQ(an a, anu l, an c);                           // a = (an)c[l]{Num1...{,NumN}}
+#define FGe(x, ...) FCGE(x, Anu(__VA_ARGS__))           // x ? {[Num1;Num2]^k...}{[NumN} | x >= Mat.b
+#define FLt(x, ...) FCLT(x, Anu(__VA_ARGS__))           // x ? {)Num1,Num2(^k...}{)NumN} | x < Mat.b
+#define FEq(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),Mat.TF)          // x = {Num1...{,NumN}}  | x = Mat.b
+#define FNe(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),!Mat.TF)         // x != {Num1...{,NumN}} | x != Mat.b
+
+void FTRI(an r, anu l, an b);                           // r = 127tri(b)  период 2pi = 512, шаг 360/512 = 0,703125
+void FCTRI(an r, anu l, an c);                          // r = 127tri((an)c[l]{Num})
+#define Ftri(r, ...) FCTRI(r, Anu(__VA_ARGS__))         // r = 127tri(Num)
 #endif
