@@ -168,5 +168,5 @@ void FDIV(an r, an e, an a, anu l, an b) { Mat.r = r; Mat.e = e; FTST(a, l, b); 
 void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128))? 1:0; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
   *Mat.r++ = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.x = (Mat.z = Mat.y + 170)<Mat.y? !Mat.x:Mat.x; Mat.y = Mat.z&128? 127-(Mat.z&127):Mat.z;
   *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
-  *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; Mat.F = 0; Mat.N = 0; }
+  *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; }
 void FCGBR(an r, anu l, an c) { if (l--) return FGBR(r, l, c); return FGBR(r, Mat.lb, Mat.b); }

@@ -75,7 +75,7 @@ void FCDIV(an r, an e, an a, anu l, an c);                      // r = a / (an)c
 
 void FTST(an a, anu l, an b);                           // a[Mat.l] ? b[l]           Mat.TF? =:Mat.TN? <:>
 void FCTST(an a, anu l, an c);                          // a[Mat.l] ? c[l]{Num}      Mat.TF? =:Mat.TN? <:>
-#define Ftst(x, ...) FCTST(x, Anu(__VA_ARGS__))         // x ? Num                   Mat.TF? =:Mat.TN? <:>
+#define Ftst(x, ...) FCTST(x, Anu(__VA_ARGS__))         // x ? Num                       | x ? Mat.b
 #define FGE(x, l, y) (FTST(x, l, y),!Mat.TN)                    // x >= y
 #define FLE(x, l, y) (FTST(x, l, y),(Mat.TN | Mat.TF))          // x <= y
 #define FGT(x, l, y) (FTST(x, l, y),!(Mat.TN | Mat.TF))         // x > y
@@ -90,7 +90,7 @@ void FCTST(an a, anu l, an c);                          // a[Mat.l] ? c[l]{Num} 
 #define Fne(x, ...) (Ftst(x, __VA_ARGS__),!Mat.TF)              // x != Num              | x != Mat.b
 anu FCGE(an a, anu l, an c);                            // a ? (an)c[l]{[Num1,Num2]^k...}{[NumN}
 anu FCLT(an a, anu l, an c);                            // a ? (an)c[l]{)Num1,Num2(^k...}{)NumN}
-void FCEQ(an a, anu l, an c);                           // a = (an)c[l]{Num1...{,NumN}}
+void FCEQ(an a, anu l, an c);                           // a = (an)c[l]{Num1...{,NumN}}  | x = Mat.b
 #define FGe(x, ...) FCGE(x, Anu(__VA_ARGS__))           // x ? {[Num1;Num2]^k...}{[NumN} | x >= Mat.b
 #define FLt(x, ...) FCLT(x, Anu(__VA_ARGS__))           // x ? {)Num1,Num2(^k...}{)NumN} | x < Mat.b
 #define FEq(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),Mat.TF)          // x = {Num1...{,NumN}}  | x = Mat.b
