@@ -96,7 +96,7 @@ void FCEQ(an a, anu l, an c);                           // a = (an)c[l]{Num1...{
 #define FEq(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),Mat.TF)          // x = {Num1...{,NumN}}  | x = Mat.b
 #define FNe(x, ...) (FCEQ(x, Anu(__VA_ARGS__)),!Mat.TF)         // x != {Num1...{,NumN}} | x != Mat.b
 
-void FGBR(an r, anu l, an b);                           // r = 127gbr(b)  период 2pi = 512, шаг 360/512 = 0,703125
-void FCGBR(an r, anu l, an c);                          // r = 127gbr((an)c[l]{Num})
-#define Fgbr(r, ...) FCGBR(r, Anu(__VA_ARGS__))         // r = 127gbr(Num)
+void FGBR(an r, anu l, an b);                           // r = gbr(b)  период 2pi = 512, шаг 360/512 = 0,703125
+void FCGBR(an r, anu l, an c);                          // r = gbr((an)c[l]{Num})        | r = gbr(Mat.b)
+#define Fgbr(r, ...) FCGBR(r, Anu(__VA_ARGS__))         // r = gbr(Num)                  | r = gbr(Mat.b)
 #endif
