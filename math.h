@@ -54,7 +54,7 @@ anu FVAR(anu f, an a, anu l, an c);             // Копирование из �
 #define Fvle(r, ...) FVar(0, r, __VA_ARGS__)            // r = Num{LittleEndian}         | r = 0
 #define Fvbe(r, ...) FVar(1, r, __VA_ARGS__)            // r = Num{BigEndian}            | r = 0
 
-anu FTri(anu s, anu x);                                 // 127tri(s:x)   [-127..127] интерполяция x [0..255], s [0/X] знак x
+anu FTri(anu s, anu x);                                 // 127tri(s:x)   [1..255] интерполяция x [0..255], s [0/X] знак x
 void FTRI(an r, anu l, an b);                           // r = 127tri(b)  период 2pi = 512, шаг 360/512 = 0,703125
 
 void FTST(an a, anu l, an b);                           // a[Mat.l] ? b[l]  Mat.TF? =:Mat.TN? <:>

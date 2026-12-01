@@ -34,7 +34,7 @@ anu FOLD(anu f, an a, anu l, an b) { Mat.y = FMOV(a, l, b);
 anu FVAR(anu f, an a, anu l, an c) { if (l--) { if (f) { FSWAP(a, l, c); return Fmov(l, a); }
     else return FMOV(a, l, c); } return Fvle(a, 0); }
 
-anu FTri(anu s, anu x) { Mat.y = x&128? ~x+1:x; Mat.y -= (Mat.y>64); return ((s)? ~Mat.y+1:Mat.y)^128; }
+anu FTri(anu s, anu x) { Mat.y = x&128? 127-(x&127):x; return ((s)? ~Mat.y+1:Mat.y)^128; }
 void FTRI(an r, anu l, an b) { Mat.y = FTri(Mat.Nim?*(b+l)&128:0, *b); Mat.N = (Mat.y&128) ?255:0;
   Mat.F = !Mat.y; *r = Mat.y; Mat.l = 0; if (Mat.V || !(Mat.i = l)) return;
   Mat.l = Mat.i; do *++r = Mat.N; while(--Mat.i); }
