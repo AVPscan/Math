@@ -156,9 +156,9 @@ void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b; 
         Mat.q = Mat.q && (Mat.TN | Mat.TF); } while(l-- && !Mat.q); return Mat.q; }
     FTST(a, Mat.lb, Mat.b); return !Mat.TN; }
 anu FCLT(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = 1; do { Mat.y = (Mat.l > l) ? l:Mat.l;
-      FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = Mat.q && Mat.TN; if (!l--) break;
-      Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
-      Mat.q = Mat.q || !(Mat.TN | Mat.TF); } while(l--); return Mat.q; }
+    FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = Mat.q && Mat.TN; if (!l--) break;
+    Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
+    Mat.q = Mat.q || !(Mat.TN | Mat.TF); } while(l--); return Mat.q; }
   FTST(a, Mat.lb, Mat.b); return Mat.TN; }
 void FCEQ(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = l;
     do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
