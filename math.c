@@ -131,41 +131,40 @@ void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b;
 
 void FDIV(an r, an e, an a, anu l, an b) { Mat.r = r; Mat.e = e; FTST(a, l, b); Mat.le = Mat.lb; }
 
-  void FCADD(an r, an a, anu l, an c) { if (l--) return FADD(r, a, l, c); return FADD(r, a, Mat.lb, Mat.b); }
-  void FCSUB(an r, an a, anu l, an c) { if (l--) return FSUB(r, a, l, c); return FSUB(r, a, Mat.lb, Mat.b); }
-  void FCMUL(an r, an a, anu l, an c) { if (l--) return FMUL(r, a, l, c); return FMUL(r, a, Mat.lb, Mat.b); }
-  void FCDIV(an r, an e, an a, anu l, an c) { if (l--) return FDIV(r, e, a, l, c); return FDIV(r, e, a, Mat.lb, Mat.b); }
+void FCADD(an r, an a, anu l, an c) { if (l--) return FADD(r, a, l, c); return FADD(r, a, Mat.lb, Mat.b); }
+void FCSUB(an r, an a, anu l, an c) { if (l--) return FSUB(r, a, l, c); return FSUB(r, a, Mat.lb, Mat.b); }
+void FCMUL(an r, an a, anu l, an c) { if (l--) return FMUL(r, a, l, c); return FMUL(r, a, Mat.lb, Mat.b); }
+void FCDIV(an r, an e, an a, anu l, an c) { if (l--) return FDIV(r, e, a, l, c); return FDIV(r, e, a, Mat.lb, Mat.b); }
 
-  void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b; Mat.TF = 0;
-    Mat.u = ((*(Mat.ae = Mat.a + Mat.i) & 128) && Mat.Nim) ? 255:0; Mat.j = Mat.lb;
-    Mat.TN = (Mat.z = ((*(Mat.be = Mat.b + Mat.j) & 128) && Mat.Nim) ? 255:0) != 0;
-    while(*Mat.ae-- == Mat.u && Mat.i && !((*Mat.ae ^ Mat.u) & 128)) { Mat.i--; } Mat.ae++;
-    while(*Mat.be-- == Mat.z && Mat.j && !((*Mat.be ^ Mat.z) & 128)) { Mat.j--; } Mat.be++;
-    if (Mat.Nim) if ((Mat.i == Mat.l && *Mat.ae == 128) || (Mat.j == Mat.lb && *Mat.be == 128)) {
-        Mat.k = Mat.i; while(Mat.k-- && !*Mat.a++) { } Mat.k++; Mat.a = Mat.b;
-        Mat.x = Mat.j; while(Mat.x-- && !*Mat.a++) { } if (!Mat.k++ && *Mat.ae == 128) {
-          if (!++Mat.x && *Mat.be == 128) { Mat.TF++; Mat.TN = 0; Mat.k = 3; } return; }
-        if (!++Mat.x && *Mat.be == 128) { Mat.TN = !Mat.u; Mat.k = 2; return; } } Mat.k = 0;
-    if (!(Mat.u ^ Mat.z) && Mat.i == Mat.j) { while((*Mat.ae-- == *Mat.be--) && Mat.i--) { }
-      if (!++Mat.i) { Mat.TF++; Mat.TN = 0; } else { Mat.TN = *++Mat.be >= *++Mat.ae; }
-      Mat.i = Mat.j; return; }
-    if (Mat.u ^ Mat.z) Mat.TN = !Mat.z; else Mat.TN = Mat.u ? (Mat.j < Mat.i):(Mat.i < Mat.j); }
+void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b; Mat.TF = 0;
+  Mat.u = ((*(Mat.ae = Mat.a + Mat.i) & 128) && Mat.Nim) ? 255:0; Mat.j = Mat.lb;
+  Mat.TN = (Mat.z = ((*(Mat.be = Mat.b + Mat.j) & 128) && Mat.Nim) ? 255:0) != 0;
+  while(*Mat.ae-- == Mat.u && Mat.i && !((*Mat.ae ^ Mat.u) & 128)) { Mat.i--; } Mat.ae++;
+  while(*Mat.be-- == Mat.z && Mat.j && !((*Mat.be ^ Mat.z) & 128)) { Mat.j--; } Mat.be++;
+  if (Mat.Nim) if ((Mat.i == Mat.l && *Mat.ae == 128) || (Mat.j == Mat.lb && *Mat.be == 128)) {
+      Mat.k = Mat.i; while(Mat.k-- && !*Mat.a++) { } Mat.k++; Mat.a = Mat.b;
+      Mat.x = Mat.j; while(Mat.x-- && !*Mat.a++) { } if (!Mat.k++ && *Mat.ae == 128) {
+        if (!++Mat.x && *Mat.be == 128) { Mat.TF++; Mat.TN = 0; Mat.k = 3; } return; }
+      if (!++Mat.x && *Mat.be == 128) { Mat.TN = !Mat.u; Mat.k = 2; return; } } Mat.k = 0;
+  if (!(Mat.u ^ Mat.z) && Mat.i == Mat.j) { while((*Mat.ae-- == *Mat.be--) && Mat.i--) { }
+    if (!++Mat.i) { Mat.TF++; Mat.TN = 0; return; } Mat.TN = *++Mat.be >= *++Mat.ae; return; }
+  if (Mat.u ^ Mat.z) { Mat.TN = !Mat.z; return; } Mat.TN = Mat.u ? (Mat.j < Mat.i):(Mat.i < Mat.j); }
   void FCTST(an a, anu l, an c) { if (l--) return FTST(a, l, c); return FTST(a, Mat.lb, Mat.b); }
   anu FCGE(an a, anu l, an c) { if (l--) { Mat.r = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
         FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
         Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
         Mat.q = Mat.q && (Mat.TN | Mat.TF); } while(l-- && !Mat.q); return Mat.q; }
     FTST(a, Mat.lb, Mat.b); return !Mat.TN; }
-  anu FCLT(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = 1; do { Mat.y = (Mat.l > l) ? l:Mat.l;
-        FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = Mat.q && Mat.TN; if (!l--) break;
-        Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
-        Mat.q = Mat.q || !(Mat.TN | Mat.TF); } while(l--); return Mat.q; }
-    FTST(a, Mat.lb, Mat.b); return Mat.TN; }
-  void FCEQ(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = l;
-      do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
-        Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
+anu FCLT(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = 1; do { Mat.y = (Mat.l > l) ? l:Mat.l;
+      FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = Mat.q && Mat.TN; if (!l--) break;
+      Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
+      Mat.q = Mat.q || !(Mat.TN | Mat.TF); } while(l--); return Mat.q; }
+  FTST(a, Mat.lb, Mat.b); return Mat.TN; }
+void FCEQ(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = l;
+    do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
+      Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
 
-void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128))? 1:0; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
+void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128)); Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
   *Mat.r++ = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.x = (Mat.z = Mat.y + 170)<Mat.y? !Mat.x:Mat.x; Mat.y = Mat.z&128? 127-(Mat.z&127):Mat.z;
   *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
   *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; }
