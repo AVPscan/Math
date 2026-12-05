@@ -56,10 +56,10 @@ anu FVAR(anu f, an a, anu l, an c);             // Копирование из �
 
 void FADD(an r, an a, anu l, an b);                             // r = a + b             | r += Mat.b -> Fadd(r);
 void FSUB(an r, an a, anu l, an b);                             // r = a - b             | r -= 256 -> Fsub(r, 0,1);
-void FMUL(an r, an a, anu l, an b);                             // r = a * b             | r *= Mat.b -> Fmul(r);
-void FDIV(an r, an e, an a, anu l, an b);                       // r = a / b   Евклид {+}  e = a mod b
 void FSQR(an r, an e, anu l, an b);                             // r = SQRT(b),+e {+}  if b<0 then 𝄵 {-} z = ir - e
 #define Fsqr(e, l, b) FSQR(b, e, l, b)                          // b = SQRT(b),+e        Im z = r = SQRT(|b|), Re z = -e
+void FMUL(an r, an a, anu l, an b);                             // r = a * b             | r *= Mat.b -> Fmul(r);
+void FDIV(an r, an e, an a, anu l, an b);                       // r = a / b   Евклид {+}  e = a mod b
 void FCADD(an r, an a, anu l, an c);                            // r = a + (an)c[l]{Num} | !l r = a + Mat.b
 void FCSUB(an r, an a, anu l, an c);                            // r = a - (an)c[l]{Num} | !l r = a - Mat.b
 void FCMUL(an r, an a, anu l, an c);                            // r = a * (an)c[l]{Num} | !l r = a * Mat.b
