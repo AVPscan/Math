@@ -97,7 +97,9 @@ void FSQR(an r, an e, anu l, an b) { Mat.r = r; Mat.e = e; Mat.le = l; Mat.b = b
   while(Mat.j--) { *Mat.r++ = 0; } *Mat.r = 0; Mat.j = Mat.i;
   while(Mat.i && !(*Mat.ae^Mat.N)) { Mat.i--; Mat.ae--; } Mat.j -= Mat.i; Mat.k = Mat.i;
   if (Mat.N) { Mat.x = 1; do Mat.x = !(*Mat.e++ = ~*Mat.a++ + Mat.x) && Mat.x; while(Mat.k--); }
-  else { do *Mat.e++ = *Mat.a++; while(Mat.k--); } }
+  else { do *Mat.e++ = *Mat.a++; while(Mat.k--); }
+
+  }
 
 void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.be = Mat.b;
   Mat.F = Mat.l; Mat.x = *(Mat.ae = Mat.a + Mat.l); Mat.u = (Mat.Nim && (Mat.x & 128)) ? 255:0;
