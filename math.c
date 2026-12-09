@@ -96,9 +96,14 @@ void FSQR(an r, an e, anu l, an b) { Mat.e = e; Mat.le = l; Mat.b = b; Mat.r = M
       *Mat.e = 0; Mat.Ne = 0; Mat.Fe = 1; return; } }
   Mat.j = Mat.i; while(Mat.i-- && !(*Mat.ae--^Mat.N)); Mat.k = ++Mat.i; Mat.a = (an)Mat.H;
   if (Mat.N) { Mat.x = 1; do Mat.x = !(*Mat.a++ = ~*Mat.r++ + Mat.x) && Mat.x; while(Mat.k--); }
-  else { do *Mat.a++ = *Mat.r++; while(Mat.k--); } Mat.r = r; Mat.k = Mat.le - Mat.j;
-  do *Mat.e++ = 0; while(Mat.k--); Mat.k = Mat.le >> 1; do *Mat.r++ = 0; while(Mat.k--);
-  }
+  else { do *Mat.a++ = *Mat.r++; while(Mat.k--); } Mat.k = Mat.le - Mat.j;
+  do *Mat.e++ = 0; while(Mat.k--); Mat.l = Mat.le >> 1; Mat.k = Mat.l; Mat.r = r;
+  do *Mat.r++ = 0; while(Mat.k--); Mat.r--; Mat.j = (Mat.j^Mat.i)&1; Mat.r--;
+ do  Mat.e--; Mat.p = ((Mat.x = *--Mat.a)&240)? (Mat.x&128)? 8:4:(Mat.x&8)? 2:1;
+   Mat.o = Mat.j? Mat.p:Mat.p<<4; Mat.y = (Mat.p&12)? (Mat.p&8)? 128:32:(Mat.p&2)? 8:2;
+   do *Mat.r |= (Mat.x&Mat.y)? Mat.o:0; Mat.o>>=1;
+   while((Mat.y>>=2)); Mat.r -= (Mat.j^=1);
+ while(Mat.i--); }
 
 void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.be = Mat.b;
   Mat.F = Mat.l; Mat.x = *(Mat.ae = Mat.a + Mat.l); Mat.u = (Mat.Nim && (Mat.x & 128)) ? 255:0;
