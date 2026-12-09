@@ -98,12 +98,17 @@ void FSQR(an r, an e, anu l, an b) { Mat.e = e; Mat.le = l; Mat.b = b; Mat.r = M
   if (Mat.N) { Mat.x = 1; do Mat.x = !(*Mat.a++ = ~*Mat.r++ + Mat.x) && Mat.x; while(Mat.k--); }
   else { do *Mat.a++ = *Mat.r++; while(Mat.k--); } Mat.k = Mat.le - Mat.j;
   do *Mat.e++ = 0; while(Mat.k--); Mat.l = Mat.le >> 1; Mat.k = Mat.l; Mat.r = r;
-  do *Mat.r++ = 0; while(Mat.k--); Mat.r--; Mat.j = (Mat.j^Mat.i)&1;
- do { Mat.e--; Mat.p = ((Mat.x = *--Mat.a)&240)? (Mat.x&128)? 8:4:(Mat.x&8)? 2:1;
-   Mat.o = (Mat.j^=1)? Mat.p<<4:Mat.p; Mat.y = (Mat.p&12)? (Mat.p&8)? 128:32:(Mat.p&2)? 8:2;
-   do { *Mat.r |= (Mat.x&Mat.y)? Mat.o:0; Mat.o>>=1;
-   } while((Mat.y>>=2)); Mat.r -= !Mat.o;
- } while(Mat.i--); }
+  do *Mat.r++ = 0; while(Mat.k--); Mat.r--; Mat.j = (Mat.j^Mat.i)&1; Mat.k = Mat.i;
+  do { Mat.e--; Mat.p = ((Mat.x = *--Mat.a)&240)? (Mat.x&128)? 8:4:(Mat.x&8)? 2:1;
+    Mat.o = (Mat.j^=1)? Mat.p<<4:Mat.p; Mat.y = (Mat.p&12)? (Mat.p&8)? 128:32:(Mat.p&2)? 8:2;
+    do { *Mat.r |= (Mat.x&Mat.y)? Mat.o:0; Mat.o>>=1;
+    } while((Mat.y>>=2)); Mat.r -= !Mat.o; } while(Mat.k--); Mat.r += !Mat.o; Mat.j = Mat.i >> 1;
+  if (Mat.N) {
+    Mat.k = Mat.i; Mat.x = 1; do Mat.x = !(*Mat.e++ = ~*Mat.e + Mat.x) && Mat.x; while(Mat.k--);
+    Mat.k = Mat.j; Mat.x = 1; do Mat.x = !(*Mat.r++ = ~*Mat.r + Mat.x) && Mat.x; while(Mat.k--); }
+  else { Mat.e += 1 + Mat.i; Mat.r += 1 + Mat.j; } Mat.k = Mat.e - e - 1;
+  if (!Mat.V && Mat.le != Mat.k) {}
+}
 
 void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.be = Mat.b;
   Mat.F = Mat.l; Mat.x = *(Mat.ae = Mat.a + Mat.l); Mat.u = (Mat.Nim && (Mat.x & 128)) ? 255:0;
