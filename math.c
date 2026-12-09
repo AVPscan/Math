@@ -110,7 +110,7 @@ void FSQR(an r, an e, anu l, an b) { Mat.e = e; Mat.le = l; Mat.b = b; Mat.r = M
   if (!Mat.V && Mat.le != Mat.k) { Mat.x = Mat.le - Mat.k; Mat.k = Mat.x;
     while(Mat.k--) { *Mat.e++ = Mat.N; } Mat.k = Mat.x >> 1; while(Mat.k--) *Mat.r++ = Mat.N; }
   else { Mat.le = Mat.k; Mat.l = Mat.k >> 1; } Mat.k = Mat.l; while(!*--Mat.e && Mat.k) Mat.k--;
-  Mat.F = !(Mat.k | *Mat.e); }
+  Mat.Fe = !(Mat.k | *Mat.e); }
 
 void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.be = Mat.b;
   Mat.F = Mat.l; Mat.x = *(Mat.ae = Mat.a + Mat.l); Mat.u = (Mat.Nim && (Mat.x & 128)) ? 255:0;
