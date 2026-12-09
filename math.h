@@ -57,11 +57,12 @@ anu FVAR(anu f, an a, anu l, an c);             // Копирование из �
 void FADD(an r, an a, anu l, an b);                             // r = a + b             | r += Mat.b -> Fadd(r);
 void FSUB(an r, an a, anu l, an b);                             // r = a - b             | r -= 256 -> Fsub(r, 0,1);
 void FSQR(an r, an e, anu l, an b);                             // r = SQRT(b),+e {+}  if b<0 then 𝄵 {-} z = ir - e
-#define Fsqr(e, l, b) FSQR(b, e, l, b)                          // b = SQRT(b),+e        Im z = r = -SQRT(|b|), Re z = -e
+#define FSqr(e, l, b) FSQR(b, e, l, b)                          // b = SQRT(b),+e        Im z = r = -SQRT(|b|), Re z = -e
 void FMUL(an r, an a, anu l, an b);                             // r = a * b             | r *= Mat.b -> Fmul(r);
 void FDIV(an r, an e, an a, anu l, an b);                       // r = a / b   Евклид {+}  e = a mod b
 void FCADD(an r, an a, anu l, an c);                            // r = a + (an)c[l]{Num} | !l r = a + Mat.b
 void FCSUB(an r, an a, anu l, an c);                            // r = a - (an)c[l]{Num} | !l r = a - Mat.b
+void FCSQR(an r, an e, anu l, an c);                            // r = SQRT(an)c[l]{Num} | !l r = SQRT(Mat.b)
 void FCMUL(an r, an a, anu l, an c);                            // r = a * (an)c[l]{Num} | !l r = a * Mat.b
 void FCDIV(an r, an e, an a, anu l, an c);                      // r = a / (an)c[l]{Num} | !l r = a / Mat.b
 #define FAdd(r, a, ...) FCADD(r, a, Anu(__VA_ARGS__))           // r = a + Num           | r = a + Mat.b
@@ -70,6 +71,7 @@ void FCDIV(an r, an e, an a, anu l, an c);                      // r = a / (an)c
 #define FDiv(r, e, a, ...) FCDIV(r, e, a, Anu(__VA_ARGS__))     // r = a / Num, e =...   | r = a / Mat.b
 #define Fadd(r, ...) FCADD(r, r, Anu(__VA_ARGS__))              // r += Num              | r += Mat.b
 #define Fsub(r, ...) FCSUB(r, r, Anu(__VA_ARGS__))              // r -= Num              | r -= Mat.b
+#define Fsqr(r, e, ...) FCSQR(r, e, Anu(__VA_ARGS__))           // r = SQRT(Num), e =... | r = SQRT(Mat.b)
 #define Fmul(r, ...) FCMUL(r, r, Anu(__VA_ARGS__))              // r *= Num              | r *= Mat.b
 #define Fdiv(r, e, ...) FCDIV(r, e, r, Anu(__VA_ARGS__))        // r /= Num, e =...      | r /= Mat.b, e =...
 
