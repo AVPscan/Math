@@ -88,17 +88,16 @@ void FSUB(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b;
   Mat.C |= Mat.j; if (!Mat.V && Mat.x < Mat.l) { Mat.i = Mat.l - Mat.x;
     do *++Mat.ae = Mat.N; while(--Mat.i); return; } Mat.l = Mat.x; }
 
-void FSQR(an r, an e, anu l, an b) { Mat.r = r; Mat.e = e; Mat.le = l; Mat.b = b;
+void FSQR(an r, an e, anu l, an b) { Mat.r = r; Mat.e = e; Mat.le = l; Mat.b = b; Mat.F = 0;
   Mat.a = Mat.b; Mat.x = *(Mat.ae = Mat.a + Mat.le); Mat.N = (Mat.Nim && (Mat.x & 128)) ? 255:0;
-  Mat.F = 0; Mat.i = Mat.le; while(Mat.i-- && !*Mat.a) { Mat.a++; *Mat.e++ = 0; } *Mat.e = 0;
-  if (!++Mat.i) { if (!Mat.x || (Mat.N && Mat.x == 128)) { Mat.le = Mat.V? 0:Mat.le;
-      Mat.l = Mat.V? 0:Mat.le; Mat.i = Mat.l; while(Mat.i--) { *Mat.r++ = 0; } *Mat.r = Mat.x;
-      Mat.F = Mat.N? 2:1; Mat.Ne = 0; Mat.Fe = 1; return; } } Mat.j = (Mat.le - Mat.i) >> 1;
-  while(Mat.j--) { *Mat.r++ = 0; } *Mat.r = 0; Mat.j = Mat.i;
-  while(Mat.i && !(*Mat.ae^Mat.N)) { Mat.i--; Mat.ae--; } Mat.j -= Mat.i; Mat.k = Mat.i;
+  Mat.i = Mat.le; while(Mat.i-- && !*Mat.a) { Mat.a++; *Mat.e++ = 0; } if (!++Mat.i) {
+    if (!Mat.x || (Mat.N && Mat.x == 128)) { Mat.F = Mat.N? 2:1; Mat.l = Mat.V? 0:Mat.le;
+      Mat.i = (Mat.le = Mat.l); while(Mat.i--) { *Mat.r++ = 0; } *Mat.r = Mat.x; *Mat.e = 0;
+      Mat.Ne = 0; Mat.Fe = 1; return; } }
+  Mat.j = Mat.i; while(Mat.i && !(*Mat.ae^Mat.N)) { Mat.i--; Mat.ae--; } Mat.k = Mat.i;
   if (Mat.N) { Mat.x = 1; do Mat.x = !(*Mat.e++ = ~*Mat.a++ + Mat.x) && Mat.x; while(Mat.k--); }
   else { do *Mat.e++ = *Mat.a++; while(Mat.k--); }
-
+  Mat.k = Mat.le >> 1; do *Mat.r++ = 0; while(Mat.k--);
   }
 
 void FMUL(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.be = Mat.b;
