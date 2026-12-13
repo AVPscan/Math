@@ -13,8 +13,8 @@
 R = E = 0; ST = L;
 do { S = 1; do { E <<= 4; E[0] |= (S? (X[ST] >> 4):(X[ST] & 15));
         R <<= 2; T = R << 1; T[0] |= 3; TT = T << 1; O = TT + T; D = 3;
-        if (E < O) { O = TT; O[0] ^= 2; D = 2;
-            if (E < O) { O = T; O[0] ^= 2; D = !(E < O); } }
+        if (E < O) { TT[0] ^= 2; O = TT; D = 2;
+            if (E < O) { T[0] ^= 2; O = T; D = !(E < O); } }
         R[0] |= D; if (D) E -= O; } while(S--); } while(ST--);
 if (L & 1) { R <<= 4; E <<= 4; }
 ```
