@@ -12,8 +12,8 @@
 ```c
 R = E = 0; ST = L;
 do { S = 1; do { E = (E << 4) | (S? (X[ST] >> 4):(X[ST] & 15));
-        R <<= 2; T = (R << 1) | 3; TT = T << 1; D = 3; O = TT + T;
-        if (E < O) { D = 2; O = TT ^ 2;
+        R <<= 2; T = (R << 1) | 3; TT = T << 1; O = TT + T; D = 3;
+        if (E < O) { O = TT ^ 2; D = 2;
             if (E < O) { O = T ^ 2; D = !(E < O); } }
         R |= D; if (D) E -= O; } while(S--); } while(ST--);
 if (L & 1) { R <<= 4; E <<= 4; }
