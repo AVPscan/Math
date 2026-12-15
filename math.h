@@ -44,11 +44,11 @@ void FAddr(anu y, As* r, anu c, As* a);                 // Faddr({(As)b{,(As)a{,
 #define Flong(...) FInit(0,3,&Mat.lb,Anu(__VA_ARGS__))  // Flong({lb{,la{,le}}});
 
 void FSWAP(an r, anu l, an x);                  // Зеркалирование атомов длиной l относительно центра числа
-#define Fswap(l, x) FSWAP(x, l, x)              // Fswap(l, x); Fswap(l, x); -> {NOP}
+#define FSwap(l, x) FSWAP(x, l, x)              // FSwap(l, x); FSwap(l, x); -> {NOP}
 anu FMOV(an r, anu l, an x);                    // Копирование r[lnew] = x[l] однозначно на выходе lnew <= l
 #define FMov(l, x) FMOV(x, l, x)                //  Mat.u ? IZ:Mat.z ? -:+
 anu FOLD(anu f, an r, anu l, an x);             // Приведение к формату lnew >= l атомов 0,1,3,7|15,31,63,127,255
-#define Fold(f, l, x) FOLD(f, x, l, x)          //  Mat.u ? IZ:Mat.z ? -:+   битность 8,16,32,64|128,256,512,1024,2048
+#define FOld(f, l, x) FOLD(f, x, l, x)          //  Mat.u ? IZ:Mat.z ? -:+   битность 8,16,32,64|128,256,512,1024,2048
 anu FCMOV(anu f, an r, anu l, an c);            // Копирование константы в переменную r[lnew] lnew <= l| r = Mat.b
 #define FXMov(f, r, ...) FCMOV(f, r, Anu(__VA_ARGS__))  // r = Num{LittleEnd/BigEnd}     | r = Mat.b
 #define FLMov(r, ...) FXMov(0, r, __VA_ARGS__)          // r = Num{LittleEndian}         | r = Mat.b
