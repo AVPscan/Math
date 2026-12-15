@@ -176,18 +176,14 @@ void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b; 
     if (!++Mat.i) { Mat.TF++; Mat.TN = 0; return; } Mat.TN = *++Mat.be >= *++Mat.ae; return; }
   if (Mat.u ^ Mat.z) { Mat.TN = !Mat.z; return; } Mat.TN = Mat.u ? (Mat.j < Mat.i):(Mat.i < Mat.j); }
   void FCTST(an a, anu l, an c) { if (l--) return FTST(a, l, c); return FTST(a, Mat.lb, Mat.b); }
-  anu FCGE(an a, anu l, an c) { if (l--) { Mat.r = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
-        FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
-        Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
+  anu FCGE(an a, anu l, an c) { if (l--) { Mat.b = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
+        FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
+        Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y; l -= Mat.y;
         Mat.q = Mat.q && (Mat.TN | Mat.TF); } while(l-- && !Mat.q); return Mat.q; }
     FTST(a, Mat.lb, Mat.b); return !Mat.TN; }
-anu FCLT(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = 1; do { Mat.y = (Mat.l > l) ? l:Mat.l;
-    FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = Mat.q && Mat.TN; if (!l--) break;
-    Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y;
-    Mat.q = Mat.q || !(Mat.TN | Mat.TF); } while(l--); return Mat.q; }
-  FTST(a, Mat.lb, Mat.b); return Mat.TN; }
-void FCEQ(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = l;
-    do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
+anu FCLT(an a, anu l, an c) { if (l) return !FCGE(a, l, c); FTST(a, Mat.lb, Mat.b); return Mat.TN; }
+void FCEQ(an a, anu l, an c) { if (l--) { Mat.b = c; Mat.q = l;
+    do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
       Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
 
 void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128)); Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
@@ -195,3 +191,31 @@ void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&
   *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
   *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; }
 void FCGBR(an r, anu l, an c) { if (l--) return FGBR(r, l, c); return FGBR(r, Mat.lb, Mat.b); }
+
+void UTFinfoTile(an s, As len) { Mat.p = 0xC0;
+  if (!len || ((*s & 0xE0) == 0xC0 && len < 2) || ((*s & 0xF0) == 0xE0 && len < 3) ||
+      ((*s & 0xF8) == 0xF0 && len < 4)) { return; } UTFinfo(s); }
+void UTFinfo(an s) { Mat.r = (an)Mat.S; Mat.o = *s; *Mat.r++ = Mat.o; *Mat.r++ = 0; *Mat.r++ = 0; *Mat.r = 0;
+  Mat.r = (an)Mat.S; if (Mat.o < 0x80) Mat.p = 0;
+  else { Mat.p = ((Mat.o & 0xF8) == 0xF0) ? 3 : ((Mat.o & 0xF0) == 0xE0) ? 2 : ((Mat.o & 0xE0) == 0xC0) ? 1 : 0;
+  if (!Mat.p || (*(s + 1) & 0xC0) != 0x80 || (Mat.p > 1 && (*(s + 2) & 0xC0) != 0x80) ||
+      (Mat.p > 2 && (*(s + 3) & 0xC0) != 0x80)) { Mat.p |= 128; return; } Mat.o &= 0x3F >> Mat.p; s += Mat.p;
+    if (Mat.p == 1) { *Mat.r++ = (Mat.o << 6) | (*s & 0x3F); *Mat.r = Mat.o >> 2; }
+    else if (Mat.p == 2) { *Mat.r = *s-- & 0x3F; *Mat.r++ |= *s << 6;
+      *Mat.r = (*s & 0x3F) >> 2; *Mat.r++ |= Mat.o << 4; *Mat.r = Mat.o >> 4; }
+    else { *Mat.r = *s-- & 0x3F; *Mat.r++ |= *s << 6;
+      *Mat.r = (*s-- & 0x3F) >> 2; *Mat.r++ |= *s << 4; *Mat.r = ((*s & 0x3F) >> 4) | (Mat.o << 2); }
+    Mat.r = (an)Mat.S; } Mat.o = Mat.l; Mat.l = 3;
+  if (FGe(Mat.r, 0,0,0,0, 31,0,0,0, 127,0,0,0, 159,0,0,0)) Mat.p |= 32;
+  else if (FLt(Mat.r, 0,1,0,0)) Mat.p |= 4;
+  else if (FGe(Mat.r, 0,3,0,0, 111,3,0,0)) Mat.p &= 0xF3;
+  else if (FLt(Mat.r, 144,5,0,0)) Mat.p |= 4; else {
+    if (FGe(Mat.r, 144,5,0,0, 255,8,0,0)) Mat.p |= 16;
+    if (((Mat.p & 3) == 2 && FGe(Mat.r, 0,0,0,0, 255,7,0,0, 0,216,0,0, 255,223,0,0)) ||
+        ((Mat.p & 3) == 3 && FGe(Mat.r, 0,0,0,0, 255,255,0,0, 0,0,17,0))) Mat.p |= 128;
+    else if (FGe(Mat.r, 192,29,0,0, 255,29,0,0, 11,32,0,0, 15,32,0,0, 208,32,0,0, 255,32,0,0,
+                 0,254,0,0, 15,254,0,0, 32,254,0,0, 47,254,0,0, 0,1,14,0, 239,1,14,0)) Mat.p &= 0xF3;
+    else if (FGe(Mat.r, 0,17,0,0, 95,17,0,0, 41,35,0,0, 42,35,0,0, 128,46,0,0, 62,48,0,0, 64,48,0,0, 207,164,0,0,
+                 0,172,0,0, 163,215,0,0, 0,249,0,0, 255,250,0,0, 16,254,0,0, 25,254,0,0, 48,254,0,0, 111,254,0,0,
+                 0,255,0,0, 96,255,0,0, 224,255,0,0, 230,255,0,0, 0,243,1,0)) Mat.p |= 8;
+    else Mat.p |= 4; } Mat.l = Mat.o; }
