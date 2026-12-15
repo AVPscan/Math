@@ -207,7 +207,7 @@ void UTFinfo(an s) { Mat.r = (an)Mat.S; Mat.o = *s; *Mat.r++ = Mat.o; *Mat.r++ =
       *Mat.r = (*s-- & 0x3F) >> 2; *Mat.r++ |= *s << 4; *Mat.r = ((*s & 0x3F) >> 4) | (Mat.o << 2); }
     Mat.r = (an)Mat.S; } Mat.o = Mat.l; Mat.l = 3;
   if (FGe(Mat.r, 0,0,0,0, 31,0,0,0, 127,0,0,0, 159,0,0,0)) Mat.p |= 32;
-  else if (FLt(Mat.r, 0,1,0,0)) Mat.p |= 4;
+  else if (Flt(Mat.r, 0,1,0,0)) Mat.p |= 4;
   else if (FGe(Mat.r, 0,3,0,0, 111,3,0,0)) Mat.p &= 0xF3;
   else if (FLt(Mat.r, 144,5,0,0)) Mat.p |= 4; else {
     if (FGe(Mat.r, 144,5,0,0, 255,8,0,0)) Mat.p |= 16;
