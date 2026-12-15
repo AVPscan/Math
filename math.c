@@ -186,15 +186,16 @@ void FCEQ(an a, anu l, an c) { if (l--) { Mat.b = c; Mat.q = l;
     do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
       Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
 
-void FGBR(an r, anu l, an b) { Mat.r = r; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128)); Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
-  *Mat.r++ = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.x = (Mat.z = Mat.y + 170)<Mat.y? !Mat.x:Mat.x; Mat.y = Mat.z&128? 127-(Mat.z&127):Mat.z;
-  *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x; Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y;
-  *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; Mat.l = 2; }
+void FGBR(an r, anu l, an b) { Mat.r = r; Mat.l = 2; Mat.y = *b; Mat.x = (Mat.Nim&&(*(b+l)&128));
+  Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y; *Mat.r++ = (Mat.x ? ~Mat.z+1:Mat.z)^128;
+  Mat.x = (Mat.z = Mat.y + 170)<Mat.y? !Mat.x:Mat.x; Mat.y = Mat.z&128? 127-(Mat.z&127):Mat.z;
+  *Mat.r++ = (Mat.x ? ~Mat.y+1:Mat.y)^128; Mat.x = (Mat.y = Mat.z + 172)<Mat.z? !Mat.x:Mat.x;
+  Mat.z = Mat.y&128? 127-(Mat.y&127):Mat.y; *Mat.r = (Mat.x ? ~Mat.z+1:Mat.z)^128; }
 void FCGBR(an r, anu l, an c) { if (l--) return FGBR(r, l, c); return FGBR(r, Mat.lb, Mat.b); }
 
-void UTFinfoTile(an s, As len) {
-  if (!len || ((*s & 0xE0) == 0xC0 && len < 2) || ((*s & 0xF0) == 0xE0 && len < 3) ||
-      ((*s & 0xF8) == 0xF0 && len < 4)) { Mat.p = 0xC0; return; } UTFinfo(s); }
+void UTFinfoTile(anu l, an s) {
+  if (!l || ((*s & 0xE0) == 0xC0 && l < 2) || ((*s & 0xF0) == 0xE0 && l < 3) ||
+      ((*s & 0xF8) == 0xF0 && l < 4)) { Mat.p = 0xC0; return; } UTFinfo(s); }
 void UTFinfo(an s) { Mat.r = (an)Mat.S; *Mat.r++ = (Mat.o = *s); *Mat.r++ = 0; *Mat.r++ = 0; *Mat.r = 0;
   Mat.r = (an)Mat.S; if (Mat.o < 0x80) Mat.p = 0;
   else { Mat.p = ((Mat.o & 0xF8) == 0xF0) ? 3 : ((Mat.o & 0xF0) == 0xE0) ? 2 : ((Mat.o & 0xE0) == 0xC0) ? 1 : 0;
