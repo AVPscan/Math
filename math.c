@@ -13,9 +13,9 @@ void FInit(anu x, anu y, an r, anu c, an a) { while(x--) { *--r = 0; }
 void FAddr(anu y, As* r, anu c, As* a) { if ((c = (c > y) ? y:c)) { *r++ = *a;
   do *r++ = *a++; while(--c); } }
 
-void FSWAP(an r, anu l, an a) { Mat.i = l; Mat.r = r; Mat.a = a; Mat.be = Mat.r + Mat.i;
-  Mat.ae = Mat.a + Mat.i; Mat.j = *Mat.a++; *Mat.r++ = Mat.i ? *Mat.ae--:Mat.j; *Mat.be-- = Mat.j;
-  Mat.i >>= 1; while(Mat.i--) { Mat.j = *Mat.a++; *Mat.r++ = *Mat.ae--; *Mat.be-- = Mat.j; } }
+void FSWAP(an r, anu l, an a) { Mat.i = l; Mat.e = r; Mat.a = a; Mat.be = Mat.e + Mat.i;
+  Mat.ae = Mat.a + Mat.i; Mat.j = *Mat.a++; *Mat.e++ = Mat.i ? *Mat.ae--:Mat.j; *Mat.be-- = Mat.j;
+  Mat.i >>= 1; while(Mat.i--) { Mat.j = *Mat.a++; *Mat.e++ = *Mat.ae--; *Mat.be-- = Mat.j; } }
 anu FMOV(an a, anu l, an b) { Mat.i = l; Mat.a = a; Mat.e = b; Mat.be = Mat.e;
   if (Mat.V) { Mat.ae = Mat.e + Mat.i; Mat.z = (Mat.Nim && (*Mat.ae & 128)) ? 255:0; Mat.j = Mat.i;
     while((Mat.x = *Mat.ae--) == Mat.z && Mat.i && !((*Mat.ae ^ Mat.z) & 128)) Mat.i--;
@@ -27,12 +27,12 @@ anu FMOV(an a, anu l, an b) { Mat.i = l; Mat.a = a; Mat.e = b; Mat.be = Mat.e;
     Mat.x = *(Mat.ae = Mat.a + Mat.i); }
   Mat.z = (Mat.Nim && (Mat.x & 128)) ? 255:0; while(Mat.i && !*--Mat.ae) Mat.i--;
   Mat.u = (Mat.i | Mat.x) ? (Mat.Nim && !Mat.i && Mat.x == 128) ? 2:0:1; return Mat.q; }
-anu FOLD(anu f, an a, anu l, an b) { Mat.y = FMOV(a, l, b);
+anu FOLD(anu f, an r, anu l, an x) { Mat.r = r; Mat.y = FMOV(Mat.r, l, x);
   Mat.q = Mat.y&0xF0? Mat.y&0xC0? Mat.y&0x80? 255:127: Mat.y&0x20? 63:31: Mat.y&0x0C? Mat.y&0x08? 15:7: Mat.y&0x02? 3:Mat.y;
-  Mat.a = a; Mat.ae = Mat.a + Mat.y; Mat.x = Mat.q - Mat.y; Mat.y = Mat.z; if (Mat.u) { Mat.y = *Mat.ae; *Mat.ae = 0; }
-  while(Mat.x--) { *++Mat.ae = Mat.z; } *Mat.ae = Mat.u ? Mat.y:*Mat.ae; if (f) { Fswap(Mat.q, Mat.a); } return Mat.q; }
-anu FVAR(anu f, an a, anu l, an c) { if (l--) { if (f) { FSWAP(a, l, c); return Fmov(l, a); } else return FMOV(a, l, c); }
-  return Fvle(a, 0); }
+  Mat.ae = Mat.r + Mat.y; Mat.x = Mat.q - Mat.y; Mat.y = Mat.z; if (Mat.u) { Mat.y = *Mat.ae; *Mat.ae = 0; }
+  while(Mat.x--) { *++Mat.ae = Mat.z; } *Mat.ae = Mat.u ? Mat.y:*Mat.ae; if (f) { Fswap(Mat.q, Mat.r); } return Mat.q; }
+anu FCMOV(anu f, an r, anu l, an x) { if (l--) { if (f) { FSWAP(r, l, x); return Fmov(l, r); } else return FMOV(r, l, x); }
+  return FMOV(r, Mat.lb, Mat.b); }
 
 void FADD(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.lb = Mat.N;
   Mat.ae = Mat.a + Mat.l; Mat.u = (((Mat.x = *Mat.ae--) & 128) && Mat.Nim) ? 255:0; Mat.F = Mat.l;
