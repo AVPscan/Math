@@ -102,6 +102,6 @@ void FGBR(an r, anu l, an b);                           // r = gbr(b)  пери�
 void FCGBR(an r, anu l, an c);                          // r = gbr((an)c[l]{Num})        | r = gbr(Mat.b)
 #define Fgbr(r, ...) FCGBR(r, Anu(__VA_ARGS__))         // r = gbr(Num)                  | r = gbr(Mat.b)
 
-void UTFinfoTile(an s, As len);                         // Mat.p = Buf.Dat Mat.r = CP[3]!
-void UTFinfo(an s);                                     // Mat.p = Buf.Dat Mat.r = CP[3]!
+void UTFinfoTile(an s, As len);                         // Mat.p = Buf.Dat{Fresh}, Mat.r = (an)Mat.S{CP[3]}
+void UTFinfo(an s);                                     // Mat.p = Buf.Dat{Fresh}, Mat.r = (an)Mat.S{CP[3]}
 #endif
