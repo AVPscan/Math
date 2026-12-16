@@ -31,7 +31,7 @@ anu FOLD(anu f, an r, anu l, an x) { Mat.r = r; Mat.y = FMOV(Mat.r, l, x);
   Mat.q = Mat.y&0xF0? Mat.y&0xC0? Mat.y&0x80? 255:127: Mat.y&0x20? 63:31: Mat.y&0x0C? Mat.y&0x08? 15:7: Mat.y&0x02? 3:Mat.y;
   Mat.ae = Mat.r + Mat.y; Mat.x = Mat.q - Mat.y; Mat.y = Mat.z; if (Mat.u) { Mat.y = *Mat.ae; *Mat.ae = 0; }
   while(Mat.x--) { *++Mat.ae = Mat.z; } *Mat.ae = Mat.u ? Mat.y:*Mat.ae; if (f) { FSwap(Mat.q, Mat.r); } return Mat.q; }
-anu FCMOV(anu f, an r, anu l, an x) { if (l--) { if (f) { FSWAP(r, l, x); return FMov(l, r); } else return FMOV(r, l, x); }
+anu FCMOV(anu f, an r, anu l, an x) { if (l--) { if (f) { FSWAP(r, l, x); return FMov(l, r); } return FMOV(r, l, x); }
   return FMOV(r, Mat.lb, Mat.b); }
 
 void FADD(an r, an a, anu l, an b) { Mat.N = l; Mat.r = r; Mat.a = a; Mat.b = b; Mat.lb = Mat.N;
