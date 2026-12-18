@@ -176,13 +176,13 @@ void FTST(an a, anu l, an b) { Mat.i = Mat.l; Mat.lb = l; Mat.a = a; Mat.b = b;
   Mat.ae++; Mat.be++; while((*Mat.ae-- == *Mat.be--) && Mat.i--);
   if (++Mat.i) { Mat.TN = *++Mat.be > *++Mat.ae; return; } Mat.TF++; Mat.TN = 0; }
 void FCTST(an a, anu l, an c) { if (l--) return FTST(a, l, c); return FTST(a, Mat.lb, Mat.b); }
-void FCGE(an a, anu l, an c) { if (l--) { Mat.b = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
-      FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
-      Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
-      l -= Mat.y; Mat.q = !(Mat.q && (Mat.TN | Mat.TF)); } while(l-- && Mat.q);
-    Mat.TN = Mat.q; return; } FTST(a, Mat.lb, Mat.b); }
-void FCEQ(an a, anu l, an c) { if (l--) { Mat.b = c; Mat.q = l;
-    do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
+void FCGE(an a, anu l, an c) { if (l--) { Mat.r = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
+      FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
+      Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
+      l -= Mat.y; Mat.q = !(Mat.q && (Mat.TN | Mat.TF)); } while(l-- && Mat.q); Mat.TN = Mat.q; return; }
+  FTST(a, Mat.lb, Mat.b); Mat.TN = !Mat.TN; }
+void FCEQ(an a, anu l, an c) { if (l--) { Mat.r = c; Mat.q = l;
+    do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.r); Mat.r += 1 + Mat.y;
       Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
 
 void FGBR(an r, anu l, an a) { Mat.r = r; Mat.l = 2; Mat.a = Mat.r; Mat.y = *a; Mat.x = (Mat.Nim&&(*(a+l)&128));
