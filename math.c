@@ -179,8 +179,8 @@ void FCTST(an a, anu l, an c) { if (l--) return FTST(a, l, c); return FTST(a, Ma
 void FCGE(an a, anu l, an c) { if (l--) { Mat.b = c; do { Mat.y = (Mat.l > l) ? l:Mat.l;
       FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y; l -= Mat.y; Mat.q = !Mat.TN; if (!l--) break;
       Mat.y = (Mat.l > l) ? l:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
-      l -= Mat.y; Mat.q = Mat.q && (Mat.TN | Mat.TF); } while(l-- && !Mat.q); Mat.TN = !Mat.q; return; }
-  FTST(a, Mat.lb, Mat.b); }
+      l -= Mat.y; Mat.q = !(Mat.q && (Mat.TN | Mat.TF)); } while(l-- && Mat.q);
+    Mat.TN = Mat.q; return; } FTST(a, Mat.lb, Mat.b); }
 void FCEQ(an a, anu l, an c) { if (l--) { Mat.b = c; Mat.q = l;
     do { Mat.y = (Mat.l > Mat.q) ? Mat.q:Mat.l; FTST(a, Mat.y, Mat.b); Mat.b += 1 + Mat.y;
       Mat.q -= Mat.y; } while(Mat.q-- && !Mat.TF); return; } FTST(a, Mat.lb, Mat.b); }
