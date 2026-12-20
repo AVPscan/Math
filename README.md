@@ -55,8 +55,7 @@ P.s.: Блокировку убрали как только добавил со�
     <source media="(prefers-color-scheme: light)" srcset="Plus/psw.jpeg">
     <img alt="Math Library Logo" src="Plus/971w.jpeg" width="60%">
   </picture>
-  
-  <h2>Перспективы аппаратной реализации</h2>
+
 </div>
 
 # Math
