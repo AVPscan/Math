@@ -58,7 +58,7 @@ typedef struct { anu Nim, V, lb, l, le, C, F, N, Fe, Ne, TF, TN,
 <details>
 <summary><b>Псевдокод FSQR</b></summary>
 
-```text
+```c
 R = E = 0; ST = L;
 do { S = 1; do { E <<= 4; E[0] |= (S ? (X[ST] >> 4) : (X[ST] & 15));
         R <<= 2; T = R << 1; T[0] |= 3; TT = T << 1; O = TT + T; D = 3;
@@ -204,12 +204,11 @@ anu a[128], b[128], r[256], e[128];
 int main(void) {
     Faddr((As)b, (As)a, (As)r, (As)e);  // регистры B A R E
     Fini(0, 1);                         // беззнаковый режим, V = 1
-    anu la = FBMov(Mat.A, -1, -3);      // A = 65533 (big-endian запись)
-    anu lb = FLMov(Mat.B, -5, -1);      // B = 65531 (little-endian запись)
+    Mat.l = FBMov(Mat.A, -1, -3);       // A = 65533 (big-endian запись)
+    Mat.lb = FLMov(Mat.B, -5, -1);      // B = 65531 (little-endian запись)
 
-    FAdd(Mat.R, Mat.A);                 // R = A + B
-    FSQR(Mat.R, Mat.E, la, Mat.A);      // R = √A, E = остаток
-    Ftst(Mat.A);                        // A ? B → Mat.TF / Mat.TN
+    FSQR(Mat.R, Mat.E, Mat.l, Mat.A);   // R = √A, E = остаток
+    Mat.l = Mat.le; FAdd(Mat.R, Mat.A); // R = A + B
     return 0;
 }
 ```
