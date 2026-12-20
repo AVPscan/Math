@@ -354,6 +354,6 @@ typedef struct { anu Nim, V, lb, l, le, C, F, N, Fe, Ne, TF, TN,
 
 Распространяется под условиями Стандартной общественной лицензии GNU (GPLv3).
 Полный текст лицензии в корне репозитория:
-[LICENSE](https://github.com/AVPscan/Math/LICENSE)
+[LICENSE](https://github.com/AVPscan/Math/blob/main/LICENSE)
 
 Автор © 2026 А. Поздняков · avp70ru@mail.ru
