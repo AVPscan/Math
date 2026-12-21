@@ -261,8 +261,9 @@ R4000 из таблицы. Тридцать пять лет на одном по
 
 ## Лицензия
 
-Распространяется под условиями Стандартной общественной лицензии GNU (GPLv3).
-Полный текст в корне репозитория:
-[LICENSE](https://github.com/AVPscan/Math/blob/main/LICENSE)
+Все исходные коды открыты, прозрачны и опубликованы под свободной лицензией **GNU GPLv3**.  
+Полный текст в корне репозитория: [LICENSE](https://github.com/AVPscan/Math/blob/main/LICENSE)
 
-Автор © 2026 А. Поздняков · avp70ru@mail.ru
+**Автор:** Поздняков Алексей Васильевич (AVPscan)  
+**E-mail:** [avp70ru@mail.ru](mailto:avp70ru@mail.ru)  
+**GitHub:** [github.com/AVPscan](https://github.com/AVPscan)
