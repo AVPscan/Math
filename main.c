@@ -40,5 +40,5 @@ void Test(void) { Faddr((As)Mat.B); Flong(lb,la); anu t,i = 2;
   printf(" 2,0,-2,-1,5,1,0,4\n %c FNe ", FNe(Mat.B, 2,0,-2,-1,5,1,0,4) ? '+':'-'); Num(lb, Mat.B);
   printf(" 2,0,-2,-1,5,1,0,4\n   Angle (A,Mat.b)\n"); Show('0'); Show('1'); }
 
-int main(void) { anu a[m],b[m],e[m],r[m+m]; Faddr((As)b, (As)a, (As)r, (As)e); Fini(NoSign,MatV); la = FBMov(Mat.A, -1,-3);
+int main(void) { anu a[m],b[m],e[m],r[m+m]; Faddr((As)b, (As)a, (As)r, (As)e); Fini(NoSign,MatV); la = FBMov(Mat.A, 1,111);
   lb = FLMov(Mat.B, -5,-1); Test(); Fset(Sign,MatV); la = FMov(la, Mat.A); lb = FMov(lb, Mat.B); Test(); return 0; }
