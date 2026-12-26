@@ -118,35 +118,32 @@ void FMUL(an r, an a, anu l, an b) { Mat.r = r; Mat.a = a; Mat.lb = l; Mat.b = b
   Mat.N = Mat.lb; Mat.y = *(Mat.e = Mat.b + Mat.N); Mat.z = Mat.Nim? (Mat.y & 128)? 255:0:0;
   while(Mat.F && !*Mat.a) { Mat.a++; Mat.F--; } while(Mat.N && !*Mat.be) { Mat.be++; Mat.N--; }
   Mat.i = Mat.l - Mat.F; Mat.j = Mat.lb - Mat.N; Mat.q = !Mat.F? !Mat.x? 1:(Mat.u && Mat.x == 128)? 2:0:0;
-  Mat.q = (Mat.q == 1)? 1: !Mat.N? !Mat.y? 1:(Mat.z && Mat.y == 128)? 2:Mat.q:Mat.q; Mat.k = Mat.i + Mat.j;
-  Mat.i = Mat.k < Mat.i; while(*Mat.ae-- == Mat.u && Mat.F && !((*Mat.ae ^ Mat.u) & 128)) { Mat.F--; }
-  Mat.y = 1; while(*Mat.e-- == Mat.z && Mat.N && !((*Mat.e ^ Mat.z) & 128)) { Mat.N--; }
-  Mat.ae = (an)Mat.H; Mat.e = (an)Mat.L;
+  Mat.q = (Mat.q == 1)? 1: !Mat.N? !Mat.y? 1:(Mat.z && Mat.y == 128)? 2:Mat.q:Mat.q; Mat.y = 1;
+  while(*Mat.ae-- == Mat.u && Mat.F && !((*Mat.ae ^ Mat.u) & 128)) { Mat.F--; } Mat.ae = (an)Mat.H;
+  while(*Mat.e-- == Mat.z && Mat.N && !((*Mat.e ^ Mat.z) & 128)) { Mat.N--; } Mat.e = (an)Mat.L;
   if (Mat.F < Mat.N) { Mat.x = Mat.N; Mat.N = Mat.F; Mat.F = Mat.x;
     if (Mat.z) do Mat.y = !(*Mat.ae++ = ~*Mat.be++ + Mat.y) && Mat.y; while(Mat.x--);
     else { do *Mat.ae++ = *Mat.be++; while(Mat.x--); } Mat.y = 1; Mat.x = Mat.N;
     if (Mat.u) do Mat.y = !(*Mat.e++ = ~*Mat.a++ + Mat.y) && Mat.y; while(Mat.x--);
-    else do *Mat.e++ = *Mat.a++; while(Mat.x--); }
-  else { Mat.x = Mat.F;
+    else do *Mat.e++ = *Mat.a++; while(Mat.x--); } else { Mat.x = Mat.F;
     if (Mat.u) do Mat.y = !(*Mat.ae++ = ~*Mat.a++ + Mat.y) && Mat.y; while(Mat.x--);
     else { do *Mat.ae++ = *Mat.a++; while(Mat.x--); } Mat.y = 1; Mat.x = Mat.N;
     if (Mat.z) do Mat.y = !(*Mat.e++ = ~*Mat.be++ + Mat.y) && Mat.y; while(Mat.x--);
     else do *Mat.e++ = *Mat.be++; while(Mat.x--); }
-  Mat.u ^= Mat.z; Mat.z = 0; Mat.C = (Mat.C != 0); *Mat.e = 0; if (!Mat.q) {
-    Mat.ae = Mat.r; *Mat.ae = Mat.C; Mat.C = 0; while(Mat.k--) { *++Mat.ae = 0; } Mat.e = Mat.ae;
-    Mat.k = Mat.F + ++Mat.N; while(Mat.k--) { *++Mat.ae = 0; } Mat.ae = (an)Mat.H;
-    do {
-      if ((Mat.i = *Mat.ae++)) { Mat.a = (an)Mat.S; Mat.be = (an)Mat.L; Mat.j = Mat.N;
+  Mat.u ^= Mat.z; *Mat.e = 0; Mat.C = (Mat.C != 0); if (!Mat.q) { Mat.ae = Mat.r; *Mat.ae = Mat.C;
+    Mat.k = Mat.i + Mat.j; Mat.i = Mat.k < Mat.i; while(Mat.k--) { *++Mat.ae = 0; } Mat.e = Mat.ae;
+    Mat.k = Mat.F + ++Mat.N; while(Mat.k--) { *++Mat.ae = 0; } Mat.ae = (an)Mat.H; Mat.C = 0; Mat.z = 0;
+    do { if ((Mat.i = *Mat.ae++)) { Mat.a = (an)Mat.S; Mat.be = (an)Mat.L; Mat.j = Mat.N;
         do *Mat.a++ = *Mat.be++; while(Mat.j--);
         do { Mat.be = (an)Mat.S; Mat.j = Mat.N; Mat.q = 0;
-          if (!(Mat.i & 1)) do { Mat.k = *Mat.be; *Mat.be++ = (Mat.k << 1)|Mat.q; Mat.q = (Mat.k & 128)? 1:0; } while(Mat.j--);
-          else { Mat.a = Mat.e; Mat.z |= Mat.C; Mat.C = 0;
+          if (!(Mat.i & 1)) do { Mat.k = *Mat.be; *Mat.be++ = (Mat.k << 1)|Mat.q;
+            Mat.q = (Mat.k & 128)? 1:0; } while(Mat.j--); else { Mat.a = Mat.e; Mat.z |= Mat.C; Mat.C = 0;
             do { Mat.k = *Mat.be; Mat.x = *Mat.a; Mat.y = (*Mat.a++ = Mat.x + Mat.k + Mat.C);
-              Mat.C = (Mat.x > Mat.y)||(Mat.C && Mat.x == Mat.y); *Mat.be++ = (Mat.k << 1)|Mat.q; Mat.q = (Mat.k & 128)? 1:0; } while(Mat.j--); }
-          Mat.z |= Mat.q; } while(Mat.i >>= 1); }
-      Mat.e++; } while(Mat.F--); Mat.F++; Mat.q = Mat.z | Mat.C; Mat.l = Mat.e - Mat.r;
-    if ((Mat.N = Mat.u)) { Mat.j = Mat.l; Mat.ae = Mat.r; Mat.z = 1;
-      do { Mat.z = !(*Mat.ae = ~*Mat.ae + Mat.z) && Mat.z; Mat.ae++; } while(Mat.j--); }
+              Mat.C = (Mat.x > Mat.y)||(Mat.C && Mat.x == Mat.y); *Mat.be++ = (Mat.k << 1)|Mat.q;
+              Mat.q = (Mat.k & 128)? 1:0; } while(Mat.j--); }
+          Mat.z |= Mat.q; } while(Mat.i >>= 1); } Mat.e++; } while(Mat.F--);
+    Mat.F++; Mat.q = Mat.z | Mat.C; Mat.l = Mat.e - Mat.r; if ((Mat.N = Mat.u)) { Mat.j = Mat.l; Mat.ae = Mat.r;
+      Mat.z = 1; do { Mat.z = !(*Mat.ae = ~*Mat.ae + Mat.z) && Mat.z; Mat.ae++; } while(Mat.j--); }
     while(*Mat.e-- == Mat.N  && Mat.l && (Mat.Nim ? !((*Mat.e ^ Mat.N) & 128):1)) { Mat.l--; }
     if (*++Mat.e != 128) { return; } Mat.be = Mat.e; Mat.j = Mat.l; while(Mat.j-- && !*--Mat.e);
     if (++Mat.j) { return; } if (Mat.l != 255) { if (Mat.Nim) { Mat.l++; *++Mat.be = Mat.N; } return; } Mat.q = 2; }
