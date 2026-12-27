@@ -18,9 +18,9 @@ anu la,lb;
 void Num(anu s, an a) { anu ns,t[m]; if (s > 7) printf(" %d|? ", s + 1);
   else { printf("(%d|%d) ", s + 1, (ns = FOLD(Obe, (an)t, s, a)) + 1); a = (an)t;
     if (Mat.u == 2) printf("inf "); else {
-      if (Mat.Nim) { if (ns > 3) printf("%ld " , *(int64_t*)a); else if (ns > 1) printf("%d ", *(int32_t*)a);
+      if (Mat.Nim) { if (ns > 3) printf("%lld ", (long long)*(int64_t*)a); else if (ns > 1) printf("%d ", *(int32_t*)a);
         else if (ns) printf("%d ", *(int16_t*)a); else printf("%d ", *(int8_t*)a); }
-      else { if (ns > 3) printf("%lu ", *(uint64_t*)a); else if (ns > 1) printf("%u ", *(uint32_t*)a);
+      else { if (ns > 3) printf("%llu ", (unsigned long long)*(uint64_t*)a); else if (ns > 1) printf("%u ", *(uint32_t*)a);
         else if (ns) printf("%u ", *(uint16_t*)a); else printf("%u ", *(uint8_t*)a); } } } }
 void Show(char s) { Flong(Mat.lb,la); Mat.C = 0; if (s == '+') FAdd(Mat.R, Mat.A); else if (s == '-') FSub(Mat.R, Mat.A);
   else if (s == '*') FMul(Mat.R, Mat.A); else if (s == '/') FDiv(Mat.R, Mat.E, Mat.A); else if (s == '?') Ftst(Mat.A);
