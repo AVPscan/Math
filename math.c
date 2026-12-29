@@ -117,10 +117,13 @@ void FMUL(an r, an a, anu l, an b) { Mat.r = r; Mat.a = a; Mat.lb = l; Mat.b = b
   Mat.F = Mat.l; Mat.x = *(Mat.ae = Mat.a + Mat.F); Mat.u = Mat.Nim? (Mat.x & 128)? 255:0:0;
   Mat.N = Mat.lb; Mat.y = *(Mat.e = Mat.b + Mat.N); Mat.z = Mat.Nim? (Mat.y & 128)? 255:0:0;
   while(Mat.F && !*Mat.a) { Mat.a++; Mat.F--; } while(Mat.N && !*Mat.be) { Mat.be++; Mat.N--; }
-  Mat.i = Mat.l - Mat.F; Mat.j = Mat.lb - Mat.N; Mat.q = !Mat.F? !Mat.x? 1:(Mat.u && Mat.x == 128)? 2:0:0;
-  Mat.q = (Mat.q == 1)? 1: !Mat.N? !Mat.y? 1:(Mat.z && Mat.y == 128)? 2:Mat.q:Mat.q; if (!Mat.q) {
+  Mat.i = Mat.l - Mat.F; Mat.j = Mat.lb - Mat.N;
+  Mat.k = Mat.i + Mat.j; Mat.q = !Mat.F? !Mat.x? 1:(Mat.u && Mat.x == 128)? 2:0:0;
+  Mat.q = (Mat.q == 1)? 1: !Mat.N? !Mat.y? 1:(Mat.z && Mat.y == 128)? 2:Mat.q:Mat.q;
+  Mat.y = Mat.V? 255:Mat.l; Mat.q = (Mat.q != 1 && (Mat.k < Mat.i || Mat.k > Mat.y))? 2:Mat.q;
+  if (!Mat.q) {
     while(Mat.F && !(*Mat.ae--^Mat.u)) { Mat.F--; } while(Mat.N && !(*Mat.e--^Mat.z)) { Mat.N--; }
-    Mat.k = Mat.i + Mat.j; Mat.ae = (an)Mat.H; Mat.e = (an)Mat.L;
+    Mat.ae = (an)Mat.H; Mat.e = (an)Mat.L;
     if (Mat.F < Mat.N) { Mat.x = Mat.N; Mat.N = Mat.F; Mat.F = Mat.x;
       if (Mat.z) { Mat.y = 1; do Mat.y = !(*Mat.ae++ = ~*Mat.be++ + Mat.y) && Mat.y; while(Mat.x--); }
       else { do *Mat.ae++ = *Mat.be++; while(Mat.x--); } Mat.x = Mat.N;
@@ -131,9 +134,9 @@ void FMUL(an r, an a, anu l, an b) { Mat.r = r; Mat.a = a; Mat.lb = l; Mat.b = b
       else { do *Mat.ae++ = *Mat.a++; while(Mat.x--); } Mat.x = Mat.N;
       if (Mat.z) { Mat.y = 1; do Mat.y = !(*Mat.e++ = ~*Mat.be++ + Mat.y) && Mat.y; while(Mat.x--); }
       else do *Mat.e++ = *Mat.be++; while(Mat.x--); }
-    Mat.u ^= Mat.z; *Mat.e = 0; Mat.ae = Mat.r; Mat.N += Mat.V? 1:0;
-    *Mat.ae = (Mat.k < Mat.i)? 0:(Mat.C != 0); while(Mat.k--) { *++Mat.ae = 0; } Mat.e = Mat.ae;
-    Mat.k = Mat.F + Mat.N; while(Mat.k--) { *++Mat.ae = 0; } Mat.ae = (an)Mat.H; Mat.q = 1; Mat.e--;
+    Mat.u ^= Mat.z; *Mat.e = 0; Mat.ae = Mat.r; Mat.N += Mat.V? 1:0; *Mat.ae = (Mat.C != 0);
+    while(Mat.k--) { *++Mat.ae = 0; } Mat.e = Mat.ae; Mat.k = Mat.F + Mat.N;
+    while(Mat.k--) { *++Mat.ae = 0; } Mat.ae = (an)Mat.H; Mat.q = 1; Mat.e--;
     do { Mat.e++; if ((Mat.i = *Mat.ae++)) { Mat.a = (an)Mat.S; Mat.be = (an)Mat.L; Mat.j = Mat.N;
         do *Mat.a++ = *Mat.be++; while(Mat.j--); Mat.C = 0;
         do { Mat.be = (an)Mat.S; Mat.j = Mat.N; if (!(Mat.i & 1)) do {
