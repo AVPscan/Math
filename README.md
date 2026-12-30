@@ -195,7 +195,7 @@ Math — подарок от оставшегося имперца: вся ле�
 </details>
 
 <div align="center">
-<h3>Результат запуска v92.2</h3>
+<h3>Результат запуска v92.3</h3>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Plus/psb.jpeg">
   <source media="(prefers-color-scheme: light)" srcset="Plus/psw.jpeg">
